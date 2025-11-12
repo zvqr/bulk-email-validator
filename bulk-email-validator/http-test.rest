@@ -1,0 +1,44 @@
+### Test Single Email Validation
+POST http://localhost:8080/api/v1/validate
+Content-Type: application/json
+X-API-Key: free_demo_key
+
+{
+  "email": "test@gmail.com"
+}
+
+### Test Invalid Email
+POST http://localhost:8080/api/v1/validate
+Content-Type: application/json
+X-API-Key: free_demo_key
+
+{
+  "email": "invalid-email"
+}
+
+### Test Disposable Email
+POST http://localhost:8080/api/v1/validate
+Content-Type: application/json
+X-API-Key: free_demo_key
+
+{
+  "email": "test@mailinator.com"
+}
+
+### Test Bulk Validation
+POST http://localhost:8080/api/v1/bulk/validate
+Content-Type: application/json
+X-API-Key: free_demo_key
+
+{
+  "emails": [
+    "test@gmail.com",
+    "invalid-email",
+    "test@mailinator.com", 
+    "hello@yahoo.com"
+  ]
+}
+
+### Check Usage
+GET http://localhost:8080/api/v1/usage
+X-API-Key: free_demo_key
